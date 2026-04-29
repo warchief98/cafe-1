@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Document</title>
+
+    <link rel="stylesheet" href="Framework/A-Mohseni-framework-v1.0.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+
+    <script src="js/jquery.js"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css?family=Oswald&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css?family=Indie+Flower&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css?family=Lobster&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css?family=Kaushan+Script&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css?family=Lacquer&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: font_1;
+        src: url(font/AlexBrush-Regular.ttf);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+      }
+      body {
+        height: auto;
+      }
+      ._st {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        width: 50px;
+        height: 50px;
+        background-color: white;
+        color: black;
+        z-index: 100;
+      }
+      .wrapper {
+        height: auto;
+        background-color: yellow;
+      }
+
+      .container {
+        position: relative;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+      }
+
+      .aside {
+        height: 100vh;
+        background-image: url(pic/Coffe_beans.jpg);
+        background-size: cover;
+        position: fixed;
+      }
+      .aside > div {
+        width: 100%;
+        height: 100%;
+        background-color: rgba(83, 83, 83, 0.78);
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: space-around;
+      }
+      .aside > div > span {
+        width: 50%;
+        height: 1px;
+        background-color: rgba(255, 165, 0, 1);
+        margin: 0 auto;
+      }
+      .aside > div > header {
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        flex-flow: column nowrap;
+        align-items: center;
+        color: white;
+      }
+      .aside > div > header > figure {
+        width: 100px;
+        height: 100px;
+      }
+
+      .aside > div > header > figure > img {
+        width: 100%;
+        height: 100%;
+      }
+      .aside > div > header > h1 {
+        font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+        font-size: 2rem;
+        color: orange;
+        -webkit-text-stroke: black;
+        -webkit-text-stroke-width: 1px;
+      }
+      .aside > div > header > h2 {
+        font-size: 0.8em;
+        color: silver;
+      }
+      .aside > div > section {
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        flex-flow: column nowrap;
+        align-items: center;
+        color: white;
+      }
+      .aside > div > section > a {
+        width: 90%;
+        padding: 10px 0;
+        text-align: center;
+        transition: 0.3s;
+        font-size: 1.2em;
+      }
+      .aside > div > section > a:hover {
+        background-color: orange;
+      }
+      .aside > div > footer {
+        width: 100%;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        align-items: center;
+        color: white;
+      }
+      /*        ****************************************************************************    */
+      .main {
+        height: auto;
+        position: absolute;
+        top: 0;
+        right: 0;
+        background-image: url(pic/BG1.jpg);
+        background-size: cover;
+        background-attachment: fixed;
+        overflow-y: scroll;
+      }
+      .hero-slider {
+        height: 100vh;
+        position: relative;
+        background-color: transparent;
+      }
+      .hero-slider > div {
+        width: 500px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+        border: 1px solid white;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        align-items: center;
+      }
+      .hero-slider > div > h2:nth-of-type(1) {
+        font-family: "Kaushan Script", cursive;
+        font-size: 1.5em;
+        color: orange;
+        text-shadow: 0px 1px 5px brown;
+      }
+      .hero-slider > div > h2:nth-of-type(2) {
+        font-family: "Lobster", cursive;
+        font-size: 5em;
+        color: white;
+        text-shadow: 0px 1px 5px black;
+        font-weight: bold;
+      }
+      .hero-slider > div > h2:nth-of-type(3) {
+        font-family: "Oswald", sans-serif;
+        font-size: 2em;
+        color: white;
+        text-shadow: 0px 1px 5px black;
+        font-weight: bold;
+      }
+      .hero-slider > div > div > button {
+        width: 150px;
+        font-family: "Oswald", sans-serif;
+        padding: 10px 0;
+        font-size: 1.2rem;
+        color: white;
+        border: none;
+        margin: 15px 0px;
+        transition: 0.3s;
+        cursor: pointer;
+      }
+      .hero-slider > div > div > button:first-child {
+        background-color: orange;
+      }
+      .hero-slider > div > div > button:first-child:hover {
+        background-color: white;
+        color: orange;
+      }
+      .hero-slider > div > div > button:last-child {
+        background-color: #3c3a3a;
+      }
+      .hero-slider > div > div > button:last-child:hover {
+        background-color: orange;
+        color: white;
+      }
+      #roll {
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+      #roll > div {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        transition: 1s;
+      }
+      #roll > div:nth-of-type(1) {
+        background-image: url(pic/coffee-slide1.jpg);
+        opacity: 1;
+      }
+      #roll > div:nth-of-type(2) {
+        background-image: url(pic/coffee-slide2.jpg);
+        opacity: 0;
+      }
+      #roll > div:nth-of-type(3) {
+        background-image: url(pic/coffee-slide3.jpg);
+        opacity: 0;
+      }
+      #roll > div:nth-of-type(4) {
+        background-image: url(pic/coffee-slide4.jpg);
+        opacity: 0;
+      }
+      #roll > div:nth-of-type(5) {
+        background-image: url(pic/coffee-slide5.jpg);
+        opacity: 0;
+      }
+      /*        ***************************************************************************************** */
+      .part2 {
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        align-items: center;
+        background-color: #faf3eb;
+      }
+      .part2 > div {
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        flex-flow: column nowrap;
+        align-items: center;
+        padding-top: 80px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e0b97c;
+      }
+      .part2 > div > h4 {
+        font-family: "Kaushan Script", cursive;
+        font-size: 1.5rem;
+        color: orange;
+      }
+      .part2 > div > h2 {
+        font-family: "Oswald", sans-serif;
+        font-weight: bold;
+        font-size: 4rem;
+        color: #171717;
+      }
+      .part2 > div > h5 {
+        font-family: "Oswald", sans-serif;
+        font-size: 1.5rem;
+        color: #c7b9a9;
+        text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.64);
+      }
+      .part2 > p {
+        width: 60%;
+        text-align: center;
+        font-size: 1.1rem;
+        padding-top: 20px;
+        padding-bottom: 80px;
+      }
+      /*        ***********************************************************************************/
+      .part3 {
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        align-items: center;
+        background-image: linear-gradient(
+          90deg,
+          rgba(199, 218, 255, 0.51),
+          transparent,
+          rgba(255, 191, 191, 0.54)
+        );
+        font-family: "Oswald", sans-serif;
+        color: white;
+        text-shadow: 0px 1px 8px black;
+        position: relative;
+        overflow-y: hidden;
+      }
+      .part3 > div {
+        width: 100%;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        flex-flow: row nowrap;
+        justify-content: space-evenly;
+        align-items: center;
+        text-align: center;
+        margin: 150px 0px;
+        opacity: 0;
+        transform: translateY(500px);
+        transition: 2s cubic-bezier(0.32, 1.84, 0.83, 0.67);
+      }
+      .comeup {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .part3 > h2:nth-of-type(1) {
+        font-size: 3.5rem;
+        margin-top: 100px;
+      }
+      .part3 > h2:nth-of-type(2) {
+        font-weight: lighter;
+        color: #c7b9a9;
+        text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.64);
+      }
+      .part3 > div i {
+        font-size: 5rem;
+        transform: scale(1);
+      }
+      .part3 > div > div {
+        transition: 0.3s;
+      }
+      .part3 > div > div:hover {
+        transform: scale(1.5);
+        color: black;
+      }
+      .part3 > div h3 {
+        font-weight: lighter;
+      }
+      /*        ****************************************************************************************/
+      /*                                        ***************EQ-Effect*************/
+      .equalizer {
+        width: 300px;
+        height: 100px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        position: absolute;
+        bottom: 5px;
+      }
+      .bar {
+        background-color: red;
+        width: 30px;
+        height: 0;
+        border-top-right-radius: 5px;
+        border-top-left-radius: 5px;
+      }
+      .bar:nth-child(1) {
+        animation: bnce 0.7s 0.1s infinite alternate;
+      }
+      @keyframes bnce {
+        30% {
+          height: 50px;
+          background-color: tomato;
+        }
+        60% {
+          height: 70px;
+          background-color: purple;
+        }
+        100% {
+          height: 40px;
+          background-color: red;
+        }
+      }
+      .bar:nth-child(2) {
+        animation: bnce2 0.5s 0.5s infinite alternate;
+      }
+      @keyframes bnce2 {
+        20% {
+          height: 70px;
+          background-color: deepskyblue;
+        }
+        40% {
+          height: 50px;
+          background-color: orange;
+        }
+        100% {
+          height: 80px;
+          background-color: green;
+        }
+      }
+      .bar:nth-child(3) {
+        animation: bnce3 0.8s 0.3s infinite alternate;
+      }
+      @keyframes bnce3 {
+        80% {
+          height: 90px;
+        }
+        100% {
+          background-color: blue;
+        }
+      }
+      .bar:nth-child(4) {
+        animation: bnce4 0.6s 0.7s infinite alternate;
+      }
+      @keyframes bnce4 {
+        70% {
+          height: 65px;
+        }
+        100% {
+          background-color: brown;
+        }
+      }
+      .bar:nth-child(5) {
+        animation: bnce5 0.5s 0.2s infinite alternate;
+      }
+      @keyframes bnce5 {
+        60% {
+          height: 40px;
+        }
+        100% {
+          background-color: purple;
+        }
+      }
+
+      /*                   ***********************************************************/
+      /*                   *********************************scroll-bar**************************/
+      /* width */
+      ::-webkit-scrollbar {
+        width: 15px;
+      }
+
+      /* Track */
+      ::-webkit-scrollbar-track {
+        box-shadow: inset 0 0 5px orange;
+        border-radius: 10px;
+      }
+
+      /* Handle */
+      ::-webkit-scrollbar-thumb {
+        background: orange;
+        border-radius: 10px;
+      }
+
+      /* Handle on hover */
+      ::-webkit-scrollbar-thumb:hover {
+        background: #1df8f0;
+      }
+      /*                   ***********************************************************/
+      .part4 {
+        background: linear-gradient(
+            90deg,
+            #ffffff,
+            rgba(255, 255, 255, 0.91),
+            transparent
+          ),
+          url(pic/BG-FoodList.jpg);
+        display: -webkit-flex;
+        background-image: url(pic/BG1.jpg);
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: flex-start;
+        align-items: center;
+        font-family: "Blinker", sans-serif;
+        position: relative;
+      }
+      .part4 * {
+        /*            border: 1px solid black;*/
+      }
+      .part4 > h2 {
+        font-size: 3.5em;
+        font-family: "Oswald", sans-serif;
+        font-weight: bold;
+        color: #333;
+      }
+      .part4 > h3 {
+        font-size: 1.3em;
+        font-family: "Oswald", sans-serif;
+        color: #c7b9a9;
+        text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.64);
+      }
+
+      .food-menu {
+        width: 90%;
+        height: auto;
+        margin: 100px 25%;
+        float: left;
+        height: 750px;
+        box-shadow: 0px 15px 15px rgba(0, 0, 0, 0.43);
+      }
+
+      .food-menu > ul {
+        height: 70px;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        border-top: 1px solid black;
+      }
+      .food-menu > ul > li {
+        list-style-type: none;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        align-items: center;
+        padding: 0 15px;
+        cursor: pointer;
+        border: 3px solid rgba(0, 0, 0, 0.48);
+        border-radius: 5px;
+        margin: 10px 5px;
+      }
+      .food-menu > ul > li:first-child {
+        background: orange;
+      }
+      .food-menu > ul > li:hover {
+        background: orange !important;
+      }
+      .food-menu > div {
+        height: calc(100% - 70px);
+        border-top: 1px solid black;
+        position: relative;
+        overflow: hidden;
+      }
+      .food-menu > div > div {
+        width: 90%;
+        padding: 20px;
+        font-size: 20px;
+        transform-origin: top;
+        transform: perspective(900px) rotateX(-90deg);
+        transition: all 1.5s cubic-bezier(0.63, 1.84, 0.77, 0.8);
+        position: absolute;
+        top: 2%;
+        left: 2%;
+        background: white;
+        opacity: 0;
+      }
+
+      .rotate-food {
+        transform: perspective(900px) rotateX(0deg) !important;
+        opacity: 1 !important ;
+      }
+
+      .food {
+        width: 50%;
+        float: left;
+        position: relative;
+        padding: 15px 10px;
+        border-bottom: 1px dotted black;
+      }
+      .food > h2 {
+        font-family: "Lacquer", sans-serif;
+        font-size: 1.6em;
+        font-weight: lighter;
+      }
+      .food > p {
+        width: 80%;
+        font-size: 0.9rem;
+        color: rgba(106, 105, 105, 0.81);
+      }
+      .food > span {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50);
+        padding: 2px 5px;
+        background-color: orange;
+        border-radius: 5px;
+        font-weight: bold;
+      }
+      #list-contain {
+        height: auto;
+      }
+      /*                   ***********************************************************/
+      .part5 {
+        width: 100%;
+        background-color: #faf3eb;
+        float: left;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .part5 > div:nth-of-type(1) {
+        padding: 0px 5px;
+        width: 50%;
+        float: left;
+      }
+      .part5 > div:nth-of-type(1) > div {
+        width: 50%;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        flex-flow: column nowrap;
+        align-items: center;
+        margin: 80px auto 0;
+        padding-bottom: 20px;
+        padding: ;
+      }
+      .part5 > div:nth-of-type(1) > div > h4 {
+        font-family: "Kaushan Script", cursive;
+        font-size: 1.5rem;
+        color: orange;
+      }
+      .part5 > div:nth-of-type(1) > div > h2 {
+        font-family: "Oswald", sans-serif;
+        font-weight: bold;
+        font-size: 4rem;
+        color: #171717;
+      }
+      .part5 > div:nth-of-type(1) > div > h5 {
+        font-family: "Oswald", sans-serif;
+        font-size: 1.5rem;
+        color: #c7b9a9;
+        text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.64);
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e0b97c;
+      }
+      .part5 > div:nth-of-type(1) > p {
+        width: 50%;
+        text-align: center;
+        font-size: 1.1rem;
+        margin: 10px auto 10px;
+      }
+      .part5 > div:nth-of-type(2) {
+        width: 50%;
+        margin: auto auto;
+      }
+      .part5 > div:nth-of-type(2) > figure {
+        width: 250px;
+        height: 150px;
+        overflow: hidden;
+        float: left;
+        margin: 5px 5px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .part5 > div:nth-of-type(2) > figure > img {
+        width: 100%;
+        filter: brightness(100%);
+        transition: 0.3s;
+      }
+      .part5 > div:nth-of-type(2) > figure > img:hover {
+        filter: brightness(130%);
+      }
+      /*                   ***********************************************************/
+      .footer {
+        height: 150px;
+        background-color: #1c1a17;
+        position: relative;
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .footer > span {
+        width: 100px;
+        height: 100px;
+        background-color: #1c1a17;
+        display: block;
+        position: absolute;
+        left: 50%;
+        top: -40px;
+        transform: translateX(-50%) rotate(45deg);
+        border-radius: 10px;
+      }
+      .footer > span > i {
+        color: white;
+        font-size: 3.5em;
+        transform: rotateZ(-45deg) scale(1);
+        position: absolute;
+        left: 4px;
+        transition: all 0.3s cubic-bezier(0.03, 0.41, 0.68, 0.25);
+        cursor: pointer;
+      }
+      .footer > span > i:hover {
+        color: saddlebrown;
+        transform: rotateZ(-45deg) scale(1.3);
+      }
+      .footer > div {
+        width: 50%;
+        color: white;
+      }
+      .footer > div:first-child {
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        flex-flow: column nowrap;
+        align-items: center;
+      }
+      .footer > div:last-child {
+        display: -webkit-flex;
+        display: -moz-flex;
+        display: -ms-flex;
+        display: -o-flex;
+        display: flex;
+        justify-content: center;
+      }
+      .footer > div:last-child > i {
+        font-size: 3em;
+        color: orange;
+        margin: 0px 10px;
+        cursor: pointer;
+      }
+      .footer > div:first-child > h2:first-child {
+        font-size: 0.8em;
+        font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      }
+      .footer > div:first-child > h2:last-child {
+        font-size: 0.8em;
+        font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      }
+      .footer > div:first-child > h2:first-child > span {
+        color: red;
+        font-size: 1.5em;
+      }
+      .footer > div:first-child > h2:last-child > span {
+        color: orange;
+        font-family: "Kaushan Script", cursive;
+        text-transform: capitalize;
+        font-size: 1.3em;
+      }
+
+      /*                   ***********************************************************/
+    </style>
+  </head>
+  <body>
+    <div class="wrapper w-m-100 w-t-100">
+      <div class="aside col-t-20">
+        <div>
+          <header>
+            <figure>
+              <img src="pic/Coffee_cup_logo.png" alt="" />
+              <figcaption></figcaption>
+            </figure>
+            <h1>Cafe Name</h1>
+            <h2>Cafe & Restaurant</h2>
+          </header>
+
+          <span></span>
+
+          <section>
+            <a href="">Home</a>
+            <a href="">Menu</a>
+            <a href="">Gallery</a>
+            <a href="">Reservation</a>
+            <a href="">Parties & Events</a>
+            <a href="">Blog</a>
+            <a href="">Contact us</a>
+            <a href="">About us</a>
+          </section>
+
+          <span></span>
+
+          <footer>
+            <div class="socialnetwork">
+              <i class="fa fa-instagram" aria-hidden="true"></i>
+              <i class="fa fa-twitter" aria-hidden="true"></i>
+              <i class="fa fa-facebook" aria-hidden="true"></i>
+            </div>
+            <div><p>Copyright &copy; Restuarant</p></div>
+            <div>
+              <p>Design by <span>Amir Mohseni</span></p>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <div class="main col-t-80">
+        <span class="_st">1</span>
+        <div class="hero-slider w-m-100 w-t-100">
+          <div>
+            <h2>Cafe & Restaurant</h2>
+            <h2>Welcome!</h2>
+            <h2>THE BEST COFFEE IN LONDON</h2>
+            <div>
+              <button>More About us</button>
+              <button>Reserve a Table</button>
+            </div>
+          </div>
+
+          <section id="roll">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+          </section>
+        </div>
+
+        <div class="part2 w-t-100">
+          <div>
+            <h4>Welcome</h4>
+            <h2>ABOUT US</h2>
+            <h5>CAFE & RESTAURANT</h5>
+          </div>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse
+            varius enim in eros elementum tristique. Duis cursus, mi quis
+            viverra ornare, eros dolor interdum nulla, ut commodo diam libero
+            vitae erat. Aenean faucibus nibh et justo cursus id rutrum lorem
+            imperdiet. Nunc ut sem vitae risus tristique posuere.
+          </p>
+        </div>
+
+        <div class="part3 w-t-100">
+          <h2>DID YOU KNOW?</h2>
+          <h2>ABOUT OUR RESTAURANT:</h2>
+          <div>
+            <div>
+              <i class="fa fa-coffee" aria-hidden="true"></i>
+              <h3>FAMOUS FOR OUR COFFEE!</h3>
+            </div>
+            <div>
+              <i class="fa fa-mobile" aria-hidden="true"></i>
+              <h3>PHONE RESERVATIONS</h3>
+            </div>
+            <div>
+              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <h3>OPEN EVERYDAY 08:00 - 01:00</h3>
+            </div>
+            <div>
+              <i class="fa fa-map-signs" aria-hidden="true"></i>
+              <h3>LOCATED IN CITY CENTER</h3>
+            </div>
+          </div>
+          <section class="equalizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+          </section>
+        </div>
+
+        <div class="part4 w-m-100 w-t-100">
+          <h2>OUR MENU</h2>
+
+          <h3>THESE ARE OUR SPECIALS:</h3>
+
+          <div class="food-menu">
+            <ul>
+              <li>COFFEE</li>
+              <li>LUNCH</li>
+              <li>EVERY DAY SPECIALS</li>
+            </ul>
+
+            <div>
+              <div class="rotate-food w-m-100 w-t-95">
+                <div class="food">
+                  <h2>Single Cup Brew</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>6.50 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Black Eyed Andy</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>4.50 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Cuban Shot</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>4.99 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Cafe au Lait</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>1.55 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Coffee of the Day</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>3.00 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Cappuccino</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>4.00 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Caffé Americano</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>5.99 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Caramel Macchiato</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>4.35 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Café Latte</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>5.99 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Standard black coffee</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>5.99 $</span>
+                </div>
+              </div>
+              <div class="w-m-100 w-t-95">
+                <div class="food">
+                  <h2>Single Cup Brew</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>6.50 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Single Cup Brew</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>6.50 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Single Cup Brew</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>6.50 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Black Eyed Andy</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>4.50 $</span>
+                </div>
+              </div>
+              <div class="w-m-100 w-t-95">
+                <div class="food">
+                  <h2>Single Cup Brew</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>6.50 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Single Cup Brew</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>6.50 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Single Cup Brew</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>6.50 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Black Eyed Andy</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>4.50 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Single Cup Brew</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>6.50 $</span>
+                </div>
+
+                <div class="food">
+                  <h2>Black Eyed Andy</h2>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Vel, velit.
+                  </p>
+                  <span>4.50 $</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="part5">
+          <div>
+            <div>
+              <h4>Welcome</h4>
+              <h2>ABOUT US</h2>
+              <h5>CAFE & RESTAURANT</h5>
+            </div>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              Suspendisse varius enim in eros elementum tristique. Duis cursus,
+              mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam
+              libero vitae erat. Aenean faucibus nibh et justo cursus id rutrum
+              lorem imperdiet. Nunc ut sem vitae risus tristique posuere.
+            </p>
+          </div>
+          <div>
+            <figure><img src="pic/coffee-slide1.jpg" alt="" /></figure>
+            <figure><img src="pic/coffee-slide2.jpg" alt="" /></figure>
+            <figure><img src="pic/coffee-slide3.jpg" alt="" /></figure>
+            <figure><img src="pic/coffee-slide4.jpg" alt="" /></figure>
+          </div>
+        </div>
+
+        <div class="footer w-m-100 w-t-100">
+          <div>
+            <h2>Copyright <span>&copy;</span> Easy Times</h2>
+            <h2>Powered by: <span>Amir mohseni</span></h2>
+          </div>
+
+          <span
+            ><i class="fa fa-arrow-circle-o-up" aria-hidden="true"></i
+          ></span>
+
+          <div>
+            <i class="fa fa-instagram" aria-hidden="true"></i>
+            <i class="fa fa-whatsapp" aria-hidden="true"></i>
+            <i class="fa fa-envelope-open-o" aria-hidden="true"></i>
+            <i class="fa fa-map-marker" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    var count = 1;
+    //        Food List
+    var fl;
+    //        Scrolltop
+    var h;
+
+    setInterval(anime, 3000);
+
+    $(document).ready(function () {
+      $(document).scroll(function () {
+        h = $(this).scrollTop();
+        $("._st").text(h);
+        if (h > 910) {
+          $(".part3>div").css({
+            transform: "translateY(" + 0 + ")",
+            opacity: 1,
+          });
+        } else {
+          $(".part3>div").css({
+            transform: "translateY(" + 500 + "px)",
+            opacity: 0,
+          });
+        }
+      });
+
+      $(".footer>span>i").click(function () {
+        $("html , body").animate({ scrollTop: 0 }, "slow");
+      });
+    });
+
+    function anime() {
+      if (count < $("#roll>div").length - 1) {
+        $("#roll>div")
+          .eq(count - 1)
+          .css("opacity", 0);
+        $("#roll>div").eq(count).css("opacity", 1);
+        count++;
+      } else {
+        $("#roll>div")
+          .eq(count - 1)
+          .css("opacity", 0);
+        $("#roll>div").eq(count).css("opacity", 1);
+        count = 0;
+      }
+    }
+
+    $(".food-menu>ul>li").click(function () {
+      $(".food-menu>div>div").removeClass("rotate-food");
+      $(".food-menu>ul>li").css("background", "white");
+
+      temp = $(this).index();
+      $(".food-menu>div>div").eq(temp).addClass("rotate-food");
+      $(this).css("background", "orange");
+    });
+  </script>
+</html>
